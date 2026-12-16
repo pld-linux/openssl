@@ -13,12 +13,12 @@ Summary(pt_BR.UTF-8):	Uma biblioteca C que fornece vários algoritmos e protocol
 Summary(ru.UTF-8):	Библиотеки и утилиты для соединений через Secure Sockets Layer
 Summary(uk.UTF-8):	Бібліотеки та утиліти для з'єднань через Secure Sockets Layer
 Name:		openssl
-Version:	3.6.5
-Release:	4
+Version:	3.5.10
+Release:	1
 License:	Apache v2.0
 Group:		Libraries
 Source0:	https://github.com/openssl/openssl/releases/download/openssl-%{version}/%{name}-%{version}.tar.gz
-# Source0-md5:	e1df3c3fea55e3dc8bcb6b422f436fbc
+# Source0-md5:	ebbfe2ff0ac92e8e87f6f493009c1e95
 Source2:	%{name}.1.pl
 Source3:	%{name}-ssl-certificate.sh
 Source4:	%{name}-c_rehash.sh
@@ -27,15 +27,7 @@ Patch1:		%{name}-ca-certificates.patch
 Patch2:		%{name}-find.patch
 Patch3:		engines-dir.patch
 Patch4:		x32-sha-avx-ssse3-detect.patch
-Patch5:		%{name}-CVE-2026-107496.patch
-Patch6:		%{name}-CVE-2026-95692.patch
-Patch7:		%{name}-CVE-2026-95691.patch
-Patch8:		%{name}-CVE-2026-88823.patch
-Patch9:		%{name}-CVE-2026-88822.patch
-Patch10:	%{name}-CVE-2026-107493.patch
-Patch11:	%{name}-CVE-2026-124709.patch
-Patch12:	%{name}-CVE-2026-35190.patch
-Patch13:	%{name}-afalg-test-restrict.patch
+Patch5:		%{name}-afalg-test-restrict.patch
 URL:		https://www.openssl.org/
 %ifarch %{arm} ppc mips sparc sparcv9
 BuildRequires:	libatomic-devel
@@ -222,14 +214,6 @@ RC4, RSA и SSL. Включает статические библиотеки д
 %patch -P3 -p1
 %patch -P4 -p1
 %patch -P5 -p1
-%patch -P6 -p1
-%patch -P7 -p1
-%patch -P8 -p1
-%patch -P9 -p1
-%patch -P10 -p1
-%patch -P11 -p1
-%patch -P12 -p1
-%patch -P13 -p1
 
 # fails with enable-sctp as of 1.1.1
 %{__rm} test/recipes/80-test_ssl_new.t
