@@ -15,6 +15,7 @@ Summary(uk.UTF-8):	Бібліотеки та утиліти для з'єднан
 Name:		openssl
 Version:	3.5.10
 Release:	1
+Epoch:		1
 License:	Apache v2.0
 Group:		Libraries
 Source0:	https://github.com/openssl/openssl/releases/download/openssl-%{version}/%{name}-%{version}.tar.gz
@@ -116,7 +117,7 @@ RC4, RSA и SSL.
 Summary:	OpenSSL command line tool and utilities
 Summary(pl.UTF-8):	Zestaw narzędzi i skryptów
 Group:		Applications/Communications
-Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	%{name}%{?_isa} = %{epoch}:%{version}-%{release}
 Requires:	which
 
 %description tools
@@ -129,7 +130,7 @@ Zestaw narzędzi i skryptów wywoływanych z linii poleceń.
 Summary:	OpenSSL utilities written in Perl
 Summary(pl.UTF-8):	Narzędzia OpenSSL napisane w perlu
 Group:		Applications/Communications
-Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	%{name}%{?_isa} = %{epoch}:%{version}-%{release}
 
 %description tools-perl
 OpenSSL Toolkit tools written in Perl.
@@ -147,7 +148,7 @@ Summary(pt_BR.UTF-8):	Bibliotecas e arquivos de inclusão para desenvolvimento O
 Summary(ru.UTF-8):	Библиотеки, хедеры и утилиты для Secure Sockets Layer
 Summary(uk.UTF-8):	Бібліотеки, хедери та утиліти для Secure Sockets Layer
 Group:		Development/Libraries
-Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	%{name}%{?_isa} = %{epoch}:%{version}-%{release}
 Obsoletes:	libopenssl0-devel < 1
 
 %description devel
@@ -183,7 +184,7 @@ Summary(pt_BR.UTF-8):	Bibliotecas estáticas para desenvolvimento com openssl
 Summary(ru.UTF-8):	Статические библиотеки разработчика для OpenSSL
 Summary(uk.UTF-8):	Статичні бібліотеки програміста для OpenSSL
 Group:		Development/Libraries
-Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{epoch}:%{version}-%{release}
 
 %description static
 Static OpenSSL Toolkit libraries.
