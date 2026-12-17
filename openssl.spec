@@ -22,6 +22,7 @@ Source0:	https://github.com/openssl/openssl/releases/download/openssl-%{version}
 Source2:	%{name}.1.pl
 Source3:	%{name}-ssl-certificate.sh
 Source4:	%{name}-c_rehash.sh
+Source5:	%{name}-configuration.h
 Patch0:		%{name}-optflags.patch
 Patch1:		%{name}-ca-certificates.patch
 Patch2:		modules-dir.patch
@@ -322,6 +323,22 @@ install -d $RPM_BUILD_ROOT{%{_sysconfdir}/%{name},%{_libdir}/%{name}} \
 %{__make} install \
 	CC="%{__cc}" \
 	DESTDIR=$RPM_BUILD_ROOT
+
+%ifarch %{ix86} %{x8664} x32
+# configuration.h differs between multilib ABIs, see Source5
+%ifarch %{ix86}
+ossl_abi=i386
+%endif
+%ifarch %{x8664}
+ossl_abi=x86_64
+%endif
+%ifarch x32
+ossl_abi=x32
+%endif
+%{__mv} $RPM_BUILD_ROOT%{_includedir}/openssl/configuration.h \
+	$RPM_BUILD_ROOT%{_includedir}/openssl/configuration-$ossl_abi.h
+cp -p %{SOURCE5} $RPM_BUILD_ROOT%{_includedir}/openssl/configuration.h
+%endif
 
 %{__mv} $RPM_BUILD_ROOT%{_libdir}/lib*.so.* $RPM_BUILD_ROOT/%{_lib}
 ln -sf /%{_lib}/$(basename $RPM_BUILD_ROOT/%{_lib}/libcrypto.*) $RPM_BUILD_ROOT%{_libdir}/libcrypto.so
